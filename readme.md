@@ -11,6 +11,7 @@ A secure REST API built with Node.js, Express, and MongoDB. Users can register, 
 - Filter tasks by status and priority
 - Search tasks by title (case-insensitive)
 - Pagination support
+- MongoDB aggregation pipelines.
 - Global error handling
 
 ## Tech Stack
@@ -100,6 +101,7 @@ Server will run on `http://localhost:5000`
 |--------|----------|-------------|---------------|
 | GET | `/api/v1/tasks` | Get all tasks (with filters) | Yes |
 | POST | `/api/v1/tasks` | Create a new task | Yes |
+| GET | `/api/v1/tasks/stats` | Get task statistics (counts by status & priority) | Yes |
 | GET | `/api/v1/tasks/:id` | Get a single task | Yes |
 | PUT | `/api/v1/tasks/:id` | Update a task | Yes |
 | DELETE | `/api/v1/tasks/:id` | Delete a task | Yes |

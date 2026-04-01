@@ -93,11 +93,75 @@ const deleteTask = async (req, res, next) => {
     }
 };
 
+const stats = async (req, res, next) => {
+    try {
+        const userId = new mongoose.Types.ObjectId(req.user.id);
+
+        const result = await Task.aggregate([
+        
+            { $match: { user: userId } },
+
+            {
+                $facet: {
+                    totalTasks: [
+                        { $count: "count" }
+                    ],
+
+                    byStatus: [
+                        {
+                            $group: {
+                                _id: "$status",
+                                count: { $sum: 1 }
+                            }
+                        },
+                        {
+                            $project: {
+                                _id: 0,
+                                status: "$_id",
+                                count: 1
+                            }
+                        }
+                    ],
+
+                    byPriority: [
+                        {
+                            $group: {
+                                _id: "$priority",
+                                count: { $sum: 1 }
+                            }
+                        },
+                        {
+                            $project: {
+                                _id: 0,
+                                priority: "$_id",
+                                count: 1
+                            }
+                        }
+                    ]
+                }
+            }
+        ]);
+
+       const data = result[0];
+
+       const stats = {
+        totalTasks: data.totalTasks[0]?.count || 0,
+        byStatus: data.byStatus,
+        byPriority: data.byPriority
+        };
+
+        res.json(stats);
+
+    } catch (error) {
+        next(error);
+    }
+};
 
 module.exports = {
     createTask,
     getTasksById,
     updateTask,
     deleteTask,
-    getTasks
+    getTasks,
+    stats
 };
