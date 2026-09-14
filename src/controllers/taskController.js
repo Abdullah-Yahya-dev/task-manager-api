@@ -157,11 +157,21 @@ const stats = async (req, res, next) => {
     }
 };
 
+const deleteAllTasks = async (req, res, next) => {
+    try {
+        await Task.deleteMany({});
+        res.json({ message: 'All tasks deleted successfully' });
+    } catch (error) {
+        next(error);
+    }
+};
+
 module.exports = {
     createTask,
     getTasksById,
     updateTask,
     deleteTask,
     getTasks,
-    stats
+    stats,
+    deleteAllTasks
 };

@@ -1,5 +1,7 @@
+const logger = require('../config/logger');
+
 const errorHandler = (err, req, res, next) => {
-    console.error(err);
+    logger.error(`${err.message}: ${err.stack}`);
 
     let statusCode = res.statusCode === 200 ? 500 : res.statusCode;
     let message = err.message;

@@ -19,12 +19,26 @@ const UserSchema = new Schema({
         minlength: 8,
         validate: {
             validator: function (password) {
-                return /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/.test(password);
+                return /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/.test(password);
             },
             message: 'Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, one number, and one special character.'
         }
 
-    }
+    },
+
+    avatar: {
+        type: String,
+        default: null
+    }, 
+
+    role: {
+        type: String,
+        enum: ['user', 'admin'],
+        default: 'user'
+    },
+
+    refreshToken: { type: String, default: null }
+
 }, {
     timestamps: true
 });

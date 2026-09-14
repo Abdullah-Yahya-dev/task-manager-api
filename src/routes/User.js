@@ -1,24 +1,17 @@
 const express = require('express');
 const router = express.Router();
-const { createUser, loginUser } = require('../controllers/User');
+const { createUser, loginUser, updateAvatar,  updateUserProfile, logoutUser, refreshToken } = require('../controllers/User');
 const authMiddleware = require('../middleware/authmiddleware');
+const  validate  = require('../middleware/validate');
+const { registerSchema, loginSchema } = require('../validators/auth.validator');
+const upload = require('../config/multer');
 
 
-router.post('/register', createUser);
-router.post('/login', loginUser);
-
-router.get('/profile', authMiddleware, async (req, res) => {
-    try {
-        const user = await User.findById(req.user.id).select('-password');
-        res.json({ message: 'User profile', user });
-
-        if (!user) {
-            return res.status(404).json({ message: 'User not found' });
-        }
-
-    } catch (error) {
-        res.status(500).json({ message: "Server error" });
-    }
-});
+router.post('/register', validate(registerSchema), createUser);
+router.post('/login', validate(loginSchema), loginUser);
+router.put('/profile/avatar', authMiddleware, upload.single('avatar'), updateAvatar);
+router.put('/profile', authMiddleware, updateUserProfile);
+router.post('/refresh', refreshToken);
+router.post('/logout', authMiddleware, logoutUser);
 
 module.exports = router;

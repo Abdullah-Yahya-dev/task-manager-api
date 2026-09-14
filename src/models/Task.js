@@ -1,5 +1,5 @@
 const {Schema, model} = require('mongoose');
-const User = require('./User');
+
 
 const TaskSchema = new Schema({
     title: {
@@ -19,7 +19,7 @@ const TaskSchema = new Schema({
 
     priority: {
         type: String,
-        enum: ['low', 'medium', 'high'],
+        enum: ['low', 'medium', 'high'], 
         default: 'medium'
     },
 
